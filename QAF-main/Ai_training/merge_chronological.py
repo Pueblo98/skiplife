@@ -86,23 +86,19 @@ def main():
     merged_papers = []
     
     for i, paper in enumerate(papers_sorted):
-        if i < len(instructions):
-            # Use instruction i for paper i
-            instruction = instructions[i]
-            merged_entry = {
-                "instruction": instruction['instruction'],
-                "input": paper['input'],  # Full paper text
-                "output": instruction['output']
-            }
-            merged_papers.append(merged_entry)
-            
-            arxiv_num = extract_arxiv_number(paper['input'])
-            logger.info(f"Paired instruction {i+1} with paper arXiv:{arxiv_num}")
-        else:
-            # No more instructions, keep original format
-            merged_papers.append(paper)
-            arxiv_num = extract_arxiv_number(paper['input'])
-            logger.info(f"No instruction for paper arXiv:{arxiv_num}, keeping original")
+        # Use instruction i, cycling through if we have more papers than instructions
+        instruction_index = i % len(instructions)
+        instruction = instructions[instruction_index]
+        
+        merged_entry = {
+            "instruction": instruction['instruction'],
+            "input": paper['input'],  # Full paper text
+            "output": instruction['output']
+        }
+        merged_papers.append(merged_entry)
+        
+        arxiv_num = extract_arxiv_number(paper['input'])
+        logger.info(f"Paired instruction {instruction_index+1} (cycle {i // len(instructions) + 1}) with paper arXiv:{arxiv_num}")
     
     # Save merged results
     logger.info(f"Writing {len(merged_papers)} merged papers to {output_file}")
@@ -111,8 +107,9 @@ def main():
             f.write(json.dumps(paper, ensure_ascii=False) + '\n')
     
     logger.info(f"Successfully created {len(merged_papers)} total entries")
-    logger.info(f"- {min(len(instructions), len(papers_sorted))} with custom instructions")
-    logger.info(f"- {max(0, len(papers_sorted) - len(instructions))} with original format")
+    logger.info(f"- All {len(papers_sorted)} papers with custom instructions")
+    logger.info(f"- Used {len(instructions)} unique instructions, cycling as needed")
+    logger.info(f"- {len(papers_sorted) - len(instructions)} papers used recycled instructions")
     logger.info(f"Output saved to: {output_file}")
 
 
