@@ -3,6 +3,7 @@
 import os
 import json
 import argparse
+import re
 from pathlib import Path
 from typing import List, Dict, Any
 import logging
@@ -80,6 +81,12 @@ def process_pdf(pdf_path: str) -> Dict[str, Any]:
             text = extract_text_pdfminer(pdf_path)
         
         cleaned_text = clean_text(text)
+        
+        # Ensure arXiv number is present in the text
+        arxiv_id = paper_info['paper_id']
+        if f"arXiv:{arxiv_id}" not in cleaned_text and re.match(r'[0-9]+\.[0-9]+v[0-9]+', arxiv_id):
+            # Prepend arXiv identifier if missing
+            cleaned_text = f"arXiv:{arxiv_id} {cleaned_text}"
         
         # Create JSONL entry with the specified format
         entry = {
