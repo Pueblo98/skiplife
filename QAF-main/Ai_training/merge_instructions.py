@@ -131,6 +131,28 @@ def load_papers(file_path: str) -> List[Dict]:
     return papers
 
 
+def create_default_instruction_output(paper_title: str) -> Dict[str, str]:
+    """Create default instruction and output for unmatched papers."""
+    instructions = [
+        "How can the models or methods in this paper be implemented in a real-world trading system?",
+        "What are the main contributions and findings of this paper?",
+        "Translate this paper's insights into an alpha-generating trading signal.",
+        "Explain the theoretical foundations and mathematical assumptions used."
+    ]
+    
+    # Use a simple hash to consistently assign instruction type
+    instruction_idx = hash(paper_title) % len(instructions)
+    instruction = instructions[instruction_idx]
+    
+    # Create a generic output based on the paper title
+    output = f"This paper presents research on {paper_title.lower()}. The study contributes to quantitative finance by examining relevant methodologies and providing insights into financial modeling and analysis. The proposed methods could be adapted for production trading systems through careful implementation and validation."
+    
+    return {
+        "instruction": instruction,
+        "output": output
+    }
+
+
 def main():
     # File paths
     current_dir = Path(__file__).parent
@@ -145,17 +167,19 @@ def main():
     
     logger.info(f"Loaded {len(instructions)} instructions and {len(papers)} papers")
     
-    # Match and merge
+    # Create a mapping of used papers to avoid duplicates
+    used_papers = set()
     merged_papers = []
     matched_count = 0
     
+    # First pass: match existing instructions with papers
     for instruction in instructions:
         instruction_title = instruction['input']
         logger.info(f"Looking for paper: {instruction_title}")
         
         matching_paper = find_matching_paper(instruction_title, papers)
         
-        if matching_paper:
+        if matching_paper and matching_paper['input'] not in used_papers:
             # Create merged entry
             merged_entry = {
                 "instruction": instruction['instruction'],
@@ -163,10 +187,28 @@ def main():
                 "output": instruction['output']
             }
             merged_papers.append(merged_entry)
+            used_papers.add(matching_paper['input'])  # Track full text as key
             matched_count += 1
             logger.info(f"✓ Found match for: {instruction_title}")
         else:
-            logger.warning(f"✗ No match found for: {instruction_title}")
+            if matching_paper:
+                logger.warning(f"✗ Paper already used: {instruction_title}")
+            else:
+                logger.warning(f"✗ No match found for: {instruction_title}")
+    
+    # Second pass: create entries for remaining papers
+    for paper in papers:
+        if paper['input'] not in used_papers:
+            paper_title = extract_paper_title(paper['input'])
+            logger.info(f"Creating default entry for: {paper_title}")
+            
+            default_content = create_default_instruction_output(paper_title)
+            merged_entry = {
+                "instruction": default_content['instruction'],
+                "input": paper['input'],  # Full paper text
+                "output": default_content['output']
+            }
+            merged_papers.append(merged_entry)
     
     # Save merged results
     logger.info(f"Writing {len(merged_papers)} merged papers to {output_file}")
@@ -174,7 +216,9 @@ def main():
         for paper in merged_papers:
             f.write(json.dumps(paper, ensure_ascii=False) + '\n')
     
-    logger.info(f"Successfully merged {matched_count} out of {len(instructions)} instructions")
+    logger.info(f"Successfully merged {matched_count} instructions with specific outputs")
+    logger.info(f"Created {len(merged_papers) - matched_count} entries with default templates")
+    logger.info(f"Total entries: {len(merged_papers)}")
     logger.info(f"Output saved to: {output_file}")
 
 
