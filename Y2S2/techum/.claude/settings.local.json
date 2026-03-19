@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:8080/index.html | grep -o 'SkipLife\\\\|title')",
+      "Bash(curl -s http://localhost:8080/index.html | grep -c \"gameModal\\\\|gameBtn\\\\|gameStartBtn\")",
+      "Bash(curl -s http://localhost:8080/script.js | grep -c \"SCENARIOS\\\\|handleChoice\\\\|showResult\\\\|openGame\")"
+    ]
+  }
+}

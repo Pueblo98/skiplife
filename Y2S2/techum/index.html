@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkipLife.ai — Automate Everything. Experience Nothing.</title>
+
+  <!-- OG Meta Tags for social sharing -->
+  <meta property="og:title" content="SkipLife.ai — Automate Everything. Experience Nothing." />
+  <meta property="og:description" content="The AI that handles the boring parts so you don't have to. Skip homework. Skip love. Skip your kids. Skip your entire life." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://skiplife.ai" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SkipLife.ai" />
+  <meta name="twitter:description" content="In Click, he got to rewind. You don't." />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== SECTION 1: HERO ===== -->
+  <section id="hero">
+    <nav class="nav">
+      <div class="logo">SkipLife<span class="logo-dot">.ai</span></div>
+      <div class="nav-tagline">Automate Everything. Experience Nothing.</div>
+    </nav>
+
+    <div class="hero-content">
+      <div class="hero-badge">✦ Now in Public Beta</div>
+      <h1 class="hero-headline">
+        What if you never had to<br />
+        <span class="gradient-text">do anything hard again?</span>
+      </h1>
+      <p class="hero-sub">
+        SkipLife.ai — The AI that handles the boring parts<br />
+        so you don't have to.
+      </p>
+      <button class="cta-btn" id="startBtn">
+        Start Skipping <span class="arrow">→</span>
+      </button>
+      <div class="hero-secondary-cta">
+        <button class="cta-btn-secondary" id="gameBtn">🎮 Try the Life Simulator</button>
+      </div>
+      <p class="hero-micro">Free forever. No experience required.</p>
+    </div>
+
+    <div class="hero-scroll-hint">scroll ↓</div>
+  </section>
+
+  <!-- ===== LIFE SIMULATOR GAME MODAL ===== -->
+  <div id="gameModal" class="game-modal" aria-modal="true" role="dialog" aria-label="Life Simulator Game">
+    <div class="game-overlay" id="gameOverlay"></div>
+    <div class="game-container">
+
+      <!-- INTRO SCREEN -->
+      <div class="game-screen" id="gameIntro">
+        <div class="game-intro-icon">🎮</div>
+        <h2 class="game-intro-title">The Life Simulator</h2>
+        <p class="game-intro-sub">10 real situations.<br/>One question each.<br/><strong>Would you automate it?</strong></p>
+        <button class="game-start-btn" id="gameStartBtn">Start →</button>
+        <p class="game-intro-note">No right answers. Just honest ones.</p>
+      </div>
+
+      <!-- SCENARIO SCREEN -->
+      <div class="game-screen game-screen--hidden" id="gameScenario">
+        <!-- Progress dots -->
+        <div class="game-progress">
+          <div class="game-dots" id="gameDots"></div>
+          <div class="game-pct" id="gamePct">0% automated</div>
+        </div>
+
+        <!-- The card -->
+        <div class="game-card" id="gameCard">
+          <div class="game-card-emoji" id="cardEmoji"></div>
+          <div class="game-card-num" id="cardNum"></div>
+          <p class="game-card-situation" id="cardSituation"></p>
+          <div class="game-choices">
+            <button class="choice-btn choice-btn--automate" id="automateBtn">
+              <span class="choice-icon">🤖</span>
+              <span class="choice-label" id="automateLabel"></span>
+            </button>
+            <button class="choice-btn choice-btn--live" id="liveBtn">
+              <span class="choice-icon">❤️</span>
+              <span class="choice-label" id="liveLabel"></span>
+            </button>
+          </div>
+          <div class="consequence-text" id="consequenceText"></div>
+        </div>
+      </div>
+
+      <!-- RESULT SCREEN -->
+      <div class="game-screen game-screen--hidden" id="gameResult">
+        <div class="result-emoji" id="resultEmoji"></div>
+        <div class="result-pct-big" id="resultPctBig"></div>
+        <h2 class="result-title" id="resultTitle"></h2>
+        <p class="result-message" id="resultMessage"></p>
+        <p class="result-click-line" id="resultClickLine"></p>
+        <div class="result-actions">
+          <button class="game-share-btn" id="gameShareBtn">Share your result →</button>
+          <button class="game-replay-btn" id="gameReplayBtn">Play again</button>
+        </div>
+      </div>
+
+      <!-- Close button -->
+      <button class="game-close" id="gameClose" aria-label="Close game">✕</button>
+    </div>
+  </div>
+
+  <!-- ===== STICKY PROGRESS BAR ===== -->
+  <div id="progress-bar-container" class="progress-bar-container">
+    <div class="progress-bar-inner">
+      <span class="progress-label" id="progressLabel">You've automated: <strong id="progressNum">0%</strong> of your life</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: FEATURES ===== -->
+  <section id="features">
+
+    <div class="section-intro">
+      <h2>Introducing <span class="gradient-text">SkipLife Pro™</span></h2>
+      <p>Everything you never wanted to deal with — gone. Instantly.</p>
+    </div>
+
+    <!-- Tier 1 -->
+    <div class="tier-block" data-tier="1">
+      <div class="tier-label">⚡ Everyone's doing it</div>
+      <div class="features-grid">
+        <div class="feature-card" data-tier="1">
+          <div class="card-icon">📚</div>
+          <h3>Skip the Homework</h3>
+          <p>AI writes your assignments instantly. 100% original. 0% effort.</p>
+          <div class="card-tag">Most Popular</div>
+        </div>
+        <div class="feature-card" data-tier="1">
+          <div class="card-icon">🚗</div>
+          <h3>Skip the Commute</h3>
+          <p>AI handles your meeting notes while you zone out completely.</p>
+          <div class="card-tag">Time Saver</div>
+        </div>
+        <div class="feature-card" data-tier="1">
+          <div class="card-icon">💬</div>
+          <h3>Skip the Small Talk</h3>
+          <p>AI generates perfect conversation starters. You just exist nearby.</p>
+          <div class="card-tag">Social Pro</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2 -->
+    <div class="tier-block" data-tier="2">
+      <div class="tier-label">🔥 Going deeper</div>
+      <div class="features-grid">
+        <div class="feature-card" data-tier="2">
+          <div class="card-icon">💔</div>
+          <h3>Skip the Argument</h3>
+          <p>AI resolves conflicts with your partner. No messy feelings required.</p>
+          <div class="card-tag">Relationship+</div>
+        </div>
+        <div class="feature-card" data-tier="2">
+          <div class="card-icon">🎨</div>
+          <h3>Skip the Creative Struggle</h3>
+          <p>Why stare at a blank page? AI makes your art, music, and ideas for you.</p>
+          <div class="card-tag">Creator Mode</div>
+        </div>
+        <div class="feature-card" data-tier="2">
+          <div class="card-icon">🏋️</div>
+          <h3>Skip the Gym</h3>
+          <p>AI optimizes your body metrics so you never have to push yourself again.</p>
+          <div class="card-tag">Body Hack</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 3 -->
+    <div class="tier-block" data-tier="3">
+      <div class="tier-label">⚠️ Full automation</div>
+      <div class="features-grid">
+        <div class="feature-card" data-tier="3">
+          <div class="card-icon">👶</div>
+          <h3>Skip Raising Your Kids</h3>
+          <p>AI tutors, parents, and bonds with them for you. Optimally.</p>
+          <div class="card-tag">Family Suite</div>
+        </div>
+        <div class="feature-card" data-tier="3">
+          <div class="card-icon">😢</div>
+          <h3>Skip Grieving</h3>
+          <p>AI processes your emotions so you don't have to feel anything uncomfortable.</p>
+          <div class="card-tag">Emotional AI</div>
+        </div>
+        <div class="feature-card" data-tier="3">
+          <div class="card-icon">💼</div>
+          <h3>Skip Your Career</h3>
+          <p>AI works your job. You just collect the check. Purpose not included.</p>
+          <div class="card-tag">Enterprise</div>
+        </div>
+        <div class="feature-card feature-card--final" data-tier="3">
+          <div class="card-icon">🌍</div>
+          <h3>Skip Your Entire Life</h3>
+          <p>AI lives it for you. Optimally. Efficiently. Completely.</p>
+          <div class="card-tag card-tag--dark">Ultimate Plan</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== SECTION 3: THE REVEAL ===== -->
+  <section id="reveal">
+    <div class="reveal-content" id="revealContent">
+      <div class="reveal-line" id="rl-0">Congratulations.</div>
+      <div class="reveal-line" id="rl-1">You skipped everything.</div>
+      <div class="reveal-spacer"></div>
+      <div class="reveal-line reveal-line--small" id="rl-2">The homework that would have taught you to think.</div>
+      <div class="reveal-line reveal-line--small" id="rl-3">The argument that would have made your relationship stronger.</div>
+      <div class="reveal-line reveal-line--small" id="rl-4">The creative block that would have led to your best work.</div>
+      <div class="reveal-line reveal-line--small" id="rl-5">The grief that would have let you say goodbye.</div>
+      <div class="reveal-spacer"></div>
+      <div class="reveal-line reveal-line--small" id="rl-6">
+        Your kids don't know you. Your career meant nothing.<br />
+        Your life was optimally efficient — and completely empty.
+      </div>
+      <div class="reveal-spacer"></div>
+      <div class="reveal-line reveal-line--click" id="rl-7">
+        In <em>Click</em>, he got to rewind.<br />
+        <strong>You don't.</strong>
+      </div>
+      <div class="reveal-continue" id="revealContinue">
+        <button class="continue-btn" id="continueBtn">Keep reading →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: THE MESSAGE ===== -->
+  <section id="message">
+    <div class="message-content">
+      <div class="message-header">
+        <div class="message-eyebrow">A note from the people who made this</div>
+        <h2 class="message-headline">
+          AI is incredible.<br />
+          But your life isn't a task<br />
+          <span class="message-highlight">to optimize.</span>
+        </h2>
+      </div>
+
+      <div class="message-points">
+        <div class="message-point">
+          <div class="point-icon">✦</div>
+          <p>AI should <strong>augment</strong> human experience, not replace it. There's a difference between a tool and a substitute for living.</p>
+        </div>
+        <div class="message-point">
+          <div class="point-icon">✦</div>
+          <p>The struggle, the boredom, the difficulty — that's where <strong>growth and meaning actually live.</strong> Skipping it skips you.</p>
+        </div>
+        <div class="message-point">
+          <div class="point-icon">✦</div>
+          <p>The language we use matters. When we say <em>"automate," "skip," "optimize"</em> — we start to think of our own lives as inefficiency to eliminate.</p>
+        </div>
+        <div class="message-point">
+          <div class="point-icon">✦</div>
+          <p>Being <strong>aware of this framing</strong> is the first step to using AI well — as a collaborator, not a replacement for being human.</p>
+        </div>
+      </div>
+
+      <div class="message-cta">
+        <p class="cta-headline">Live your life.<br />Use AI to help — not to skip.</p>
+        <button class="share-btn" id="shareBtn">
+          Send this to someone who needs to see it →
+        </button>
+        <p class="share-micro">Copy link to share</p>
+      </div>
+
+      <div class="message-footer">
+        <div class="footer-logo">SkipLife<span>.ai</span></div>
+        <p>A satirical project by IE University students.</p>
+        <p>AI Language & Representation — March 2026</p>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">Link copied to clipboard ✓</div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
